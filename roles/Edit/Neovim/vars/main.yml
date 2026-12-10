@@ -39,4 +39,6 @@
 # nvim_vsn: v0.12.3 superseded 2026 Jul 22 Wed
 # nvim_vsn: v0.12.4 superseded 2026 Aug 23 Sun
 # nvim_vsn: v0.12.5 superseded 2026 Oct 09 Fri
-nvim_vsn: v0.12.6
+# nvim_vsn: v0.12.6 superseded 2026 Dec 06 Sun
+# nvim_vsn: v0.12.7 superseded 2026 Dec 09 Wed
+nvim_vsn: v0.13.0 
