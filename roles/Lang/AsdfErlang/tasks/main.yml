@@ -46,8 +46,10 @@
   apt: pkg={{item}} state=latest force=yes
   ignore_errors: true
   with_items:
-    # - libwxgtk-webview3.0-gtk3-0v5  # wxWidgets 
-    # - libwxgtk-webview3.0-gtk3-dev  # wxWidgets
+    - libwxgtk3.2-dev               # wx / observer (wxe_driver.so)
+    - libwxgtk-webview3.2-dev       # wx / observer
+    - libgl1-mesa-dev               # wx (erl_gl.so)
+    - libglu1-mesa-dev              # wx (erl_gl.so)
     - default-jdk                   # jdk 
     - unixodbc-dev                  # odbc 
     - xsltproc                      # documentation 

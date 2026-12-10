@@ -1,0 +1,41 @@
+---
+
+# MiseErlang
+#
+# Compile erlang from source with mise (kerl under the hood).
+#
+# The erlang version is NOT set here. It comes from the user's mise config
+# (~/.config/mise/config.toml, tracked in code_util), so that file must be
+# linked into place (base_util/init) before this role runs.
+#
+# The wx packages matter: without them the build quietly skips
+# wxe_driver.so, and `:wx.demo()` / `:observer.start()` fail at runtime.
+
+- name: add erlang build dependencies
+  apt:
+    pkg:
+      - build-essential               # compiler toolchain
+      - autoconf                      # configure
+      - m4                            # configure
+      - libncurses-dev                # erts shell
+      - libssl-dev                    # crypto / ssl
+      - libssh-dev                    # ssh
+      - libpng-dev                    # wx images
+      - libwxgtk3.2-dev               # wx / observer (wxe_driver.so)
+      - libwxgtk-webview3.2-dev       # wx / observer
+      - libgl1-mesa-dev               # wx (erl_gl.so)
+      - libglu1-mesa-dev              # wx (erl_gl.so)
+      - unixodbc-dev                  # odbc
+      - default-jdk                   # jinterface
+      - xsltproc                      # documentation
+      - fop                           # documentation
+      - libxml2-utils                 # documentation
+    state: latest
+
+- name: "mise install erlang for {{ gen_user }}"
+  command: "bash -ilc 'mise install erlang'"
+  args:
+    chdir: "/home/{{ gen_user }}"
+  become_user: "{{ gen_user }}"
+  register: mise_erlang
+  changed_when: "'installed 0 tools' not in (mise_erlang.stdout + mise_erlang.stderr)"
