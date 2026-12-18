@@ -15,19 +15,19 @@
       - software-properties-common
     state: present
 
-  # CLAUDE: is this syntax correct?
 - name: base git packages
   become: true
-  apt:  
-    name: {{item}}
-    state: latest 
+  apt:
+    name:
+      - git
+      - git-lfs
+    state: latest
     install_recommends: yes
-  with_items: 
-    - git 
-    - git-lfs 
 
-- name: install git lfs 
-  # CLAUDE: run "git lfs install"
+- name: install git lfs
+  command: git lfs install
+  register: git_lfs_install
+  changed_when: "'already initialized' not in git_lfs_install.stdout"
 
 - name: install lazygit
   include_tasks: lazygit.yml
