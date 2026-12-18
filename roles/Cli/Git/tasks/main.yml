@@ -15,28 +15,20 @@
       - software-properties-common
     state: present
 
-# - name: add PPA
-#   ansible.builtin.apt_repository: 
-#     repo: ppa:git-core/ppa
-#     update-cache: false 
-#
-# - name: update cache 
-#   ignore_errors: true 
-#   ansible.builtin.apt: 
-#     update-cache: true
-#     cache_valid_time: 3600 
-
+  # CLAUDE: is this syntax correct?
 - name: base git packages
   become: true
   apt:  
-    name: git
+    name: {{item}}
     state: latest 
     install_recommends: yes
+  with_items: 
+    - git 
+    - git-lfs 
+
+- name: install git lfs 
+  # CLAUDE: run "git lfs install"
 
 - name: install lazygit
   include_tasks: lazygit.yml
   when: is_x86
-
-# - name: install act
-#   include_tasks: act.yml
-#   when: is_x86
