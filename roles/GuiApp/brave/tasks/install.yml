@@ -6,24 +6,22 @@
     state: latest
   with_items:
     - curl
-    - apt-transport-https
 
-# CLAUDE: brave seems to have changed their install process.
-# read: https://brave.com/linux/ (for debian/ubuntu) 
-# make sure the 'apt_key' and 'repository' sections work 
+# Brave's install process (https://brave.com/linux/) now uses a GPG keyring
+# file plus a deb822 .sources file downloaded directly from Brave, replacing
+# the deprecated apt_key and one-line apt repository approach.
 
 - name: apt_key
-  apt_key:
-    url: "{{ item }}"
-  with_items:
-    - https://brave-browser-apt-release.s3.brave.com/brave-core.asc
+  get_url:
+    url: https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
+    dest: /usr/share/keyrings/brave-browser-archive-keyring.gpg
+    mode: "0644"
 
 - name: repository
-  apt_repository:
-    repo: "{{ item }}"
-    state: present
-  with_items:
-    - "deb [arch=amd64] https://brave-browser-apt-release.s3.brave.com/ stable main"
+  get_url:
+    url: https://brave-browser-apt-release.s3.brave.com/brave-browser.sources
+    dest: /etc/apt/sources.list.d/brave-browser-release.sources
+    mode: "0644"
 
 - name: install packages
   apt:
