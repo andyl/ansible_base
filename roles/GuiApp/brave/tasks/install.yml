@@ -11,6 +11,13 @@
 # file plus a deb822 .sources file downloaded directly from Brave, replacing
 # the deprecated apt_key and one-line apt repository approach.
 
+# Remove the old one-line repo file left over from the deprecated approach,
+# otherwise it lingers alongside the new .sources file with its stale key.
+- name: remove deprecated repository list
+  file:
+    path: /etc/apt/sources.list.d/brave-browser-release.list
+    state: absent
+
 - name: apt_key
   get_url:
     url: https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
@@ -27,5 +34,6 @@
   apt:
     pkg: "{{ item }}"
     state: latest
+    update_cache: yes
   with_items:
     - brave-browser
