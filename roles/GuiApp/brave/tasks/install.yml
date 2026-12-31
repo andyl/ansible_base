@@ -8,6 +8,10 @@
     - curl
     - apt-transport-https
 
+# CLAUDE: brave seems to have changed their install process.
+# read: https://brave.com/linux/ (for debian/ubuntu) 
+# make sure the 'apt_key' and 'repository' sections work 
+
 - name: apt_key
   apt_key:
     url: "{{ item }}"
